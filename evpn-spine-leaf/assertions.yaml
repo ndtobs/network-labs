@@ -1,0 +1,64 @@
+# EVPN Spine-Leaf Lab Assertions
+# Run with: netsert run -i inventory.yaml assertions.yaml
+
+targets:
+  # All devices
+  - host: "@all"
+    assertions:
+      - name: Hostname configured
+        path: system/state/hostname
+        exists: true
+
+      - name: Loopback0 has IP
+        path: interface[Loopback0]/subinterface[0]/ipv4/address[*]/state/ip
+        exists: true
+
+  # Spine assertions
+  - host: "@spine"
+    assertions:
+      - name: Spine has 2 underlay peers
+        path: bgp/neighbor[*]/state/session-state
+        equals: "ESTABLISHED"
+        count: 2
+
+      - name: Spine has 2 EVPN peers  
+        path: bgp/neighbor[*]/afi-safi[L2VPN_EVPN]/state/active
+        equals: true
+        count: 2
+
+      - name: Eth1 connected to leaf
+        path: interface[Ethernet1]/state/oper-status
+        equals: "UP"
+
+      - name: Eth2 connected to leaf
+        path: interface[Ethernet2]/state/oper-status
+        equals: "UP"
+
+  # Leaf assertions
+  - host: "@leaf"
+    assertions:
+      - name: Leaf has 2 underlay peers
+        path: bgp/neighbor[*]/state/session-state
+        equals: "ESTABLISHED"
+        count: 2
+
+      - name: Leaf has 2 EVPN peers
+        path: bgp/neighbor[*]/afi-safi[L2VPN_EVPN]/state/active
+        equals: true
+        count: 2
+
+      - name: VTEP source configured
+        path: network-instance[default]/evpn/state/vtep-ip
+        exists: true
+
+      - name: Eth1 uplink UP
+        path: interface[Ethernet1]/state/oper-status
+        equals: "UP"
+
+      - name: Eth2 uplink UP
+        path: interface[Ethernet2]/state/oper-status
+        equals: "UP"
+
+      - name: Eth3 client port UP
+        path: interface[Ethernet3]/state/oper-status
+        equals: "UP"

@@ -1,0 +1,84 @@
+# EVPN/VXLAN Spine-Leaf Lab
+# 2 Spines + 2 Leafs with eBGP underlay and EVPN overlay
+# 
+# Topology:
+#                    ┌─────────┐     ┌─────────┐
+#                    │ spine1  │     │ spine2  │
+#                    │ AS65000 │     │ AS65000 │
+#                    └────┬────┘     └────┬────┘
+#                      eth1│eth2       eth1│eth2
+#                         ╲│╱             ╲│╱
+#                    ┌─────┼───────────────┼─────┐
+#                    │     │               │     │
+#                  eth1  eth2            eth1  eth2
+#                 ┌──┴──┐              ┌──┴──┐
+#                 │leaf1│              │leaf2│
+#                 │65001│              │65002│
+#                 └──┬──┘              └──┬──┘
+#                  eth3                  eth3
+#                    │                     │
+#               ┌────┴────┐          ┌────┴────┐
+#               │ client1 │          │ client2 │
+#               │10.10.10.1│         │10.10.10.2│
+#               └─────────┘          └─────────┘
+
+name: evpn-lab
+
+topology:
+  kinds:
+    ceos:
+      image: ceos:4.35.1F
+    linux:
+      image: ghcr.io/hellt/network-multitool:latest
+
+  nodes:
+    # Spines - eBGP route reflectors for EVPN
+    spine1:
+      kind: ceos
+      mgmt-ipv4: 172.20.30.11
+      startup-config: configs/spine1.cfg
+    spine2:
+      kind: ceos
+      mgmt-ipv4: 172.20.30.12
+      startup-config: configs/spine2.cfg
+
+    # Leafs - VTEPs
+    leaf1:
+      kind: ceos
+      mgmt-ipv4: 172.20.30.21
+      startup-config: configs/leaf1.cfg
+    leaf2:
+      kind: ceos
+      mgmt-ipv4: 172.20.30.22
+      startup-config: configs/leaf2.cfg
+
+    # Clients - for traffic testing
+    client1:
+      kind: linux
+      mgmt-ipv4: 172.20.30.31
+      exec:
+        - ip addr add 10.10.10.1/24 dev eth1
+        - ip link set eth1 up
+    client2:
+      kind: linux
+      mgmt-ipv4: 172.20.30.32
+      exec:
+        - ip addr add 10.10.10.2/24 dev eth1
+        - ip link set eth1 up
+
+  links:
+    # Spine1 to Leafs
+    - endpoints: ["spine1:eth1", "leaf1:eth1"]
+    - endpoints: ["spine1:eth2", "leaf2:eth1"]
+    
+    # Spine2 to Leafs  
+    - endpoints: ["spine2:eth1", "leaf1:eth2"]
+    - endpoints: ["spine2:eth2", "leaf2:eth2"]
+    
+    # Clients to Leafs
+    - endpoints: ["leaf1:eth3", "client1:eth1"]
+    - endpoints: ["leaf2:eth3", "client2:eth1"]
+
+mgmt:
+  network: evpn-lab-mgmt
+  ipv4-subnet: 172.20.30.0/24

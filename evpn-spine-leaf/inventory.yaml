@@ -1,0 +1,29 @@
+# Inventory for netmodel/netsert testing
+defaults:
+  username: admin
+  password: admin
+  port: 6030
+  insecure: true
+
+groups:
+  spine:
+    - spine1
+    - spine2
+  leaf:
+    - leaf1
+    - leaf2
+  all:
+    - spine1
+    - spine2
+    - leaf1
+    - leaf2
+
+hosts:
+  spine1:
+    address: clab-evpn-lab-spine1
+  spine2:
+    address: clab-evpn-lab-spine2
+  leaf1:
+    address: clab-evpn-lab-leaf1
+  leaf2:
+    address: clab-evpn-lab-leaf2
