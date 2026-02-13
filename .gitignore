@@ -1,0 +1,6 @@
+# Containerlab runtime
+clab-*/
+*.log
+
+# Model output (regeneratable)
+model/
