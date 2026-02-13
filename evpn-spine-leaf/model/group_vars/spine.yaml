@@ -1,0 +1,10 @@
+bgp:
+  peer_groups:
+    EVPN:
+      update_source: Loopback0
+      afi_safi:
+        - name: L2VPN_EVPN
+      ebgp_multihop: 3
+    UNDERLAY:
+      afi_safi:
+        - name: IPV4_UNICAST

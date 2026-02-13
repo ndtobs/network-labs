@@ -1,0 +1,40 @@
+interfaces:
+  Ethernet1:
+    description: to-leaf1
+    type: ethernetCsmacd
+    ipv4:
+      addresses:
+        - ip: 10.0.0.0
+          prefix_length: 31
+    ethernet:
+      port_speed: SPEED_1GB
+      duplex_mode: FULL
+      mac_address: aa:c1:ab:a8:0f:9e
+  Ethernet2:
+    description: to-leaf2
+    type: ethernetCsmacd
+    ipv4:
+      addresses:
+        - ip: 10.0.0.2
+          prefix_length: 31
+    ethernet:
+      port_speed: SPEED_1GB
+      duplex_mode: FULL
+      mac_address: aa:c1:ab:43:31:d4
+  Loopback0:
+    description: router-id
+    type: softwareLoopback
+    ipv4:
+      addresses:
+        - ip: 10.255.0.1
+          prefix_length: 32
+  Management0:
+    type: ethernetCsmacd
+    ipv4:
+      addresses:
+        - ip: 172.20.30.11
+          prefix_length: 24
+    ethernet:
+      port_speed: SPEED_1GB
+      duplex_mode: FULL
+      mac_address: da:6d:dd:59:35:6d

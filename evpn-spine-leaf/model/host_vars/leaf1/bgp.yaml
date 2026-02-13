@@ -1,0 +1,13 @@
+bgp:
+  global:
+    as: 65001
+    router_id: 10.255.1.1
+  neighbors:
+    10.0.0.0:
+      peer_group: SPINE
+    10.0.0.4:
+      peer_group: SPINE
+    10.255.0.1:
+      peer_group: SPINE-EVPN
+    10.255.0.2:
+      peer_group: SPINE-EVPN

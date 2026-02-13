@@ -1,0 +1,53 @@
+interfaces:
+  Ethernet1:
+    description: to-spine1
+    type: ethernetCsmacd
+    ipv4:
+      addresses:
+        - ip: 10.0.0.1
+          prefix_length: 31
+    ethernet:
+      port_speed: SPEED_1GB
+      duplex_mode: FULL
+      mac_address: aa:c1:ab:d6:59:69
+  Ethernet2:
+    description: to-spine2
+    type: ethernetCsmacd
+    ipv4:
+      addresses:
+        - ip: 10.0.0.5
+          prefix_length: 31
+    ethernet:
+      port_speed: SPEED_1GB
+      duplex_mode: FULL
+      mac_address: aa:c1:ab:71:e8:62
+  Ethernet3:
+    description: to-client1
+    type: ethernetCsmacd
+    ethernet:
+      port_speed: SPEED_1GB
+      duplex_mode: FULL
+      mac_address: aa:c1:ab:2d:30:87
+  Loopback0:
+    description: router-id/vtep
+    type: softwareLoopback
+    ipv4:
+      addresses:
+        - ip: 10.255.1.1
+          prefix_length: 32
+  Management0:
+    type: ethernetCsmacd
+    ipv4:
+      addresses:
+        - ip: 172.20.30.21
+          prefix_length: 24
+    ethernet:
+      port_speed: SPEED_1GB
+      duplex_mode: FULL
+      mac_address: 16:0c:af:86:1a:4f
+  Vlan10:
+    description: TENANT-A-Gateway
+    type: l3ipvlan
+  Vlan20:
+    description: TENANT-B-Gateway
+    type: l3ipvlan

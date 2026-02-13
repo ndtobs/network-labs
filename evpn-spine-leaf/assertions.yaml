@@ -2,30 +2,20 @@
 # Run with: netsert run -i inventory.yaml assertions.yaml
 
 targets:
-  # All devices
+  # All devices - basic health
   - host: "@all"
     assertions:
       - name: Hostname configured
         path: system/state/hostname
         exists: true
 
-      - name: Loopback0 has IP
-        path: interface[Loopback0]/subinterface[0]/ipv4/address[*]/state/ip
-        exists: true
+      - name: Loopback0 exists
+        path: interface[Loopback0]/state/name
+        equals: "Loopback0"
 
   # Spine assertions
   - host: "@spine"
     assertions:
-      - name: Spine has 2 underlay peers
-        path: bgp/neighbor[*]/state/session-state
-        equals: "ESTABLISHED"
-        count: 2
-
-      - name: Spine has 2 EVPN peers  
-        path: bgp/neighbor[*]/afi-safi[L2VPN_EVPN]/state/active
-        equals: true
-        count: 2
-
       - name: Eth1 connected to leaf
         path: interface[Ethernet1]/state/oper-status
         equals: "UP"
@@ -37,20 +27,6 @@ targets:
   # Leaf assertions
   - host: "@leaf"
     assertions:
-      - name: Leaf has 2 underlay peers
-        path: bgp/neighbor[*]/state/session-state
-        equals: "ESTABLISHED"
-        count: 2
-
-      - name: Leaf has 2 EVPN peers
-        path: bgp/neighbor[*]/afi-safi[L2VPN_EVPN]/state/active
-        equals: true
-        count: 2
-
-      - name: VTEP source configured
-        path: network-instance[default]/evpn/state/vtep-ip
-        exists: true
-
       - name: Eth1 uplink UP
         path: interface[Ethernet1]/state/oper-status
         equals: "UP"

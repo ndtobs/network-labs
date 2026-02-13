@@ -1,0 +1,15 @@
+evpn:
+  vtep_source: Loopback0
+  udp_port: 4789
+  vlan_vnis:
+    "10":
+      vlan: 10
+      vni: 10010
+    "20":
+      vlan: 20
+      vni: 10020
+  vrf_vnis:
+    TENANT:
+      vrf: TENANT
+      vni: 50001
+      rd: 10.255.1.2:1
